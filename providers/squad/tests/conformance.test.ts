@@ -7,9 +7,11 @@ import { providerConformanceTests } from "@sanwohq/testing";
 providerConformanceTests({ provider: squadProvider });
 
 describe("My Provider", () => {
-  it("should load provider SDK script", () => {
-    expect(squadProvider.template).toContain("cdn.myprovider.com");
+  it("should load Squad SDK script", () => {
+    expect(squadProvider.template).toContain("checkout.squadco.com");
   });
-
   // Add provider-specific tests here
+  it("should use minor units", () => {
+    expect(squadProvider.amountInMinorUnit).toBe(true);
+  });
 });
