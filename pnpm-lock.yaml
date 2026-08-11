@@ -83,6 +83,16 @@ importers:
         specifier: latest
         version: 0.1.2(vitest@4.1.10(jsdom@26.1.0)(vite@8.1.5(esbuild@0.27.7)))
 
+  providers/squad:
+    dependencies:
+      '@sanwohq/types':
+        specifier: latest
+        version: 0.2.1
+    devDependencies:
+      '@sanwohq/testing':
+        specifier: latest
+        version: 0.1.2(vitest@4.1.10(jsdom@26.1.0)(vite@8.1.5(esbuild@0.27.7)))
+
   providers/stripe:
     dependencies:
       '@sanwohq/types':
