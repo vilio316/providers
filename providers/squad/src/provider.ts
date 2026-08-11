@@ -9,7 +9,7 @@ export const squadProvider: SanwoProviderDefinition = {
   website: "https://squadco.com",
   documentation: "https://docs.squadco.com",
   amountInMinorUnit: true,
-  supportedCurrencies: ["USD", "NGN"],
-  supportedCountries: ["US", "NG"],
+  supportedCurrencies: ["NGN", "USD"],
+  supportedCountries: ["NG"],
   paymentMethods: ["card", "transfer", "ussd"],
 };

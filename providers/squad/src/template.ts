@@ -13,19 +13,18 @@ export const template = `<!DOCTYPE html>
 
     function initPayment() {
       try {
-        // Initialize your provider's SDK here using params.publicKey
-        // Then trigger the checkout with params.amount, params.currency, params.email, etc.
-
-        sanwoCallback('loaded', {});
-
-        // On success:
-        // sanwoCallback('success', { reference: '...', transaction_id: '...', raw: response });
-
-        // On cancel:
-        // sanwoCallback('cancelled', {});
-
-        // On error:
-        // sanwoCallback('error', { message: '...' });
+        var squadInstance = new squad({
+        onClose: () => sanwoCallback('cancelled', {}) ,
+        onLoad: () => sanwoCallback('loaded', {}),
+        onSuccess: () => sanwoCallback('success', {raw: response }), 
+        key: params.publicKey, 
+        amount: params.amount, 
+        currency_code: params.currency, 
+        email: params.email, 
+        transaction_ref: params.reference
+        })
+        squadInstance.setup()
+        squadInstance.open()
       } catch(e) {
         sanwoCallback('error', { message: e.message });
       }
@@ -33,12 +32,12 @@ export const template = `<!DOCTYPE html>
 
     // Load your provider's SDK script dynamically
     var script = document.createElement('script');
-    script.src = 'https://cdn.myprovider.com/sdk.js';
+    script.src = "https://checkout.squadco.com/widget/squad.min.js";
     script.onload = initPayment;
     script.onerror = function() {
       sanwoCallback('error', { message: 'Failed to load My Provider SDK' });
     };
     document.body.appendChild(script);
-  <\\/script>
+  <\/script>
 </body>
 </html>`;
